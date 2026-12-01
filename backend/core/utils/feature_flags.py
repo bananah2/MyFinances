@@ -9,7 +9,7 @@ def get_feature_status(feature, should_use_cache=True):
     if should_use_cache:
         key = f"myfinances:feature_flag:{feature}"
         cached_value = cache.get(key)
-        if cached_value:
+        if cached_value is not None:
             return cached_value
 
     value = FeatureFlags.objects.filter(name=feature).first()
